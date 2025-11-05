@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student List Manager</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; background: #f3f4f6; }
+    h1 { color: #333; }
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+    th, td { padding: 10px; border: 1px solid #ccc; text-align: left; }
+    th { background-color: #e5e7eb; }
+    input, button { padding: 5px; margin: 5px; }
+    .form-container { margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <h1>ລາຍຊື່ນັກສຶກສາ 2ITE</h1>
+  <h1>ມາຫາວິທະຍາໄລ ສຸພານຸວົງ</h1>
+
+  <input type="text" id="search" placeholder="ຄົ້ນຫາຊື່...">
+  <button onclick="searchStudent()">ຄົ້ນຫາ</button>
+
+  <table id="studentTable">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>ຊື່</th>
+        <th>ນາມສະກຸນ</th>
+        <th>ລະຫັດນັກສຶກສາ</th>
+        <th>ບ້ານ</th>
+        <th>ເມືອງ</th>
+        <th>ກະທຳ</th>
+      </tr>
+    </thead>
+    <tbody>
+    </tbody>
+  </table>
+
+  <div class="form-container">
+    <h3>ເພີ່ມນັກສຶກສາໃໝ່</h3>
+    <input type="text" id="name" placeholder="ຊື່">
+    <input type="text" id="surname" placeholder="ນາມສະກຸນ">
+    <input type="text" id="studentId" placeholder="ລະຫັດ">
+    <input type="text" id="village" placeholder="ບ້ານ">
+    <input type="text" id="city" placeholder="ເມືອງ">
+    <input type="text" id="provice" placeholder="ແຂວງ">
+    <button onclick="addStudent()">ເພີ່ມ</button>
+  </div>
+
+  <script>
+    let students = [
+      {id: 1, name: "ທ້າວ ຈໍ ມົວ", surname: "ມົວ", studentId: "202236537", village: "ພູຫວດ", city: "ງາ", provice: "ອຸດົມໄຊ"},
+      {id: 2, name: "ມານະສິນ", surname: "ຈິດຕະສີ", studentId: "S002", village: "ທົງຈະເລີນ", city: "ຫລວງພະບາງ", provice: "ຫລວງພະບາງ"},
+      {id: 3, name: "Bounmy", surname: "ມົວ", studentId: "S003", village: "ພູຫວດ", city: "Savannakhet", provice: "ອຸດົມໄຊ"},
+      {id: 4, name: "ມານາສິນ", surname: "ຈິດຕະສີ", studentId:"S004", village: "ວຽງໃຫມ່", city: "ຫລວງພະບາງ", provice: "ຫລວງພະບາງ"}
+    ];
+
+    function renderTable(list = students) {
+      const tbody = document.querySelector("#studentTable tbody");
+      tbody.innerHTML = "";
+      list.forEach(s => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${s.id}</td>
+          <td>${s.name}</td>
+          <td>${s.surname}</td>
+          <td>${s.studentId}</td>
+          <td>${s.village}</td>
+          <td>${s.city}</td>
+          <td>${s.provice}</td>
+          <td><button onclick="deleteStudent(${s.id})">ລົບ</button></td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function addStudent() {
+      const name = document.getElementById("name").value.trim();
+      const surname = document.getElementById("surname").value.trim();
+      const studentId = document.getElementById("studentId").value.trim();
+      const village = document.getElementById("village").value.trim();
+      const city = document.getElementById("city").value.trim();
+      const provice = document.getElementById("provice").value.trim();
+      if(!name || !studentId) { alert("ກະລຸນາປ້ອນຂໍ້ມູນ"); return; }
+
+      const id = students.length ? Math.max(...students.map(s => s.id)) + 1 : 1;
+      students.push({id, name, surname, studentId, village, city, provice});
+      renderTable();
+      document.getElementById("name").value = "";
+      document.getElementById("surname").value = "";
+      document.getElementById("studentId").value = "";
+      document.getElementById("village").value = "";
+      document.getElementById("city").value = "";
+      document.getElementById("provice").value = "";
+    }
+
+    function deleteStudent(id) {
+      students = students.filter(s => s.id !== id);
+      renderTable();
+    }
+
+    function searchStudent() {
+      const q = document.getElementById("search").value.toLowerCase();
+      const filtered = students.filter(s => 
+        s.name.toLowerCase().includes(q) || 
+        s.surname.toLowerCase().includes(q)  ||
+        s.studentId.toLowerCase().includes(q) ||
+        s.village.toLowerCase().includes(q) ||
+        s.city.toLowerCase().includes(q)
+        s.provice.toLowerCase().includes(q) ||
+      );
+      renderTable(filtered);
+    }
+
+    renderTable();
+  </script>
+</body>
+</html>
